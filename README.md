@@ -12,12 +12,6 @@ A production-ready admin dashboard with JWT auth + refresh tokens, org-level RBA
 - **Auth:** JWT access/refresh + CSRF protection for refresh
 - **Infra:** Docker Compose, Prometheus metrics, Swagger UI
 
-## Live demo
-- **Web:** https://<your-vercel-app>.vercel.app
-- **API:** https://<your-backend-host>/v1
-
-> Replace these links after deploying (see Deployment below).
-
 ## Screenshots / GIF
 ![Users](docs/screenshots/users.png)
 ![Organizations](docs/screenshots/organizations.png)
@@ -43,7 +37,7 @@ flowchart LR
   end
 
   subgraph API
-    API[Express API /v1]
+    ApiSvc[Express API /v1]
     Auth[JWT + Refresh]
     Flags[Feature Flags]
     Audit[Audit Service]
@@ -60,16 +54,16 @@ flowchart LR
     Mail[Email Provider]
   end
 
-  UI -->|REST| API
+  UI -->|REST| ApiSvc
   UI -->|Socket.IO| Realtime
-  API --> Auth
-  API --> Audit
-  API --> Flags
-  API --> PG
-  API --> Redis
+  ApiSvc --> Auth
+  ApiSvc --> Audit
+  ApiSvc --> Flags
+  ApiSvc --> PG
+  ApiSvc --> Redis
   Jobs --> Redis
   Jobs --> Mail
-  API --> Jobs
+  ApiSvc --> Jobs
 ```
 
 ## Local setup
@@ -102,7 +96,7 @@ docker compose up --build
 ```
 Update JWT secrets in `docker-compose.yml` before deploying anywhere public.
 
-## Deployment (Vercel + backend host)
+## Optional deployment (Vercel + backend host)
 1) **Frontend (Vercel)**
    - Set `VITE_API_URL` to your backend URL (e.g. `https://your-api/v1`).
    - Build command: `npm run build` (from `frontend`).
@@ -112,7 +106,7 @@ Update JWT secrets in `docker-compose.yml` before deploying anywhere public.
    - Set env vars from `backend/.env.example`.
   - Run migrations: `npx prisma migrate deploy`.
   
-See `docs/DEPLOY.md` for full deployment steps.
+See `docs/DEPLOY.md` for full deployment steps if you choose to publish.
 
 ## First login
 - Use the **First time setup** option on the login screen to create the initial admin account.

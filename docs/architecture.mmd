@@ -4,7 +4,7 @@ flowchart LR
   end
 
   subgraph API
-    API[Express API /v1]
+    ApiSvc[Express API /v1]
     Auth[JWT + Refresh]
     Flags[Feature Flags]
     Audit[Audit Service]
@@ -21,13 +21,13 @@ flowchart LR
     Mail[Email Provider]
   end
 
-  UI -->|REST| API
+  UI -->|REST| ApiSvc
   UI -->|Socket.IO| Realtime
-  API --> Auth
-  API --> Audit
-  API --> Flags
-  API --> PG
-  API --> Redis
+  ApiSvc --> Auth
+  ApiSvc --> Audit
+  ApiSvc --> Flags
+  ApiSvc --> PG
+  ApiSvc --> Redis
   Jobs --> Redis
   Jobs --> Mail
-  API --> Jobs
+  ApiSvc --> Jobs
