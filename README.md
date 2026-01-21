@@ -23,6 +23,7 @@ A production-ready admin dashboard with JWT auth + refresh tokens, org-level RBA
 ![Organizations](docs/screenshots/organizations.png)
 ![Insights](docs/screenshots/insights.png)
 ![Audit Logs](docs/screenshots/audit.png)
+![Feature Flags](docs/screenshots/flags.png)
 ![Overview GIF](docs/gifs/overview.gif)
 
 Generate assets from the running app:
