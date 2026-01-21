@@ -109,7 +109,9 @@ Update JWT secrets in `docker-compose.yml` before deploying anywhere public.
 
 2) **Backend (Railway/Render/Fly)**
    - Set env vars from `backend/.env.example`.
-   - Run migrations: `npx prisma migrate deploy`.
+  - Run migrations: `npx prisma migrate deploy`.
+  
+See `docs/DEPLOY.md` for full deployment steps.
 
 ## First login
 - Use the **First time setup** option on the login screen to create the initial admin account.
