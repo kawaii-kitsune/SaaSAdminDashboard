@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SaaS Admin Dashboard API",
+    "version": "0.1.0"
+  },
+  "servers": [{ "url": "http://localhost:4000/v1" }],
+  "paths": {
+    "/auth/login": { "post": { "summary": "Login" } },
+    "/auth/refresh": { "post": { "summary": "Refresh token" } },
+    "/auth/logout": { "post": { "summary": "Logout" } },
+    "/auth/bootstrap": { "post": { "summary": "Bootstrap admin" } },
+    "/auth/me": { "get": { "summary": "Current user" } },
+    "/users": {
+      "get": { "summary": "List users" },
+      "post": { "summary": "Create user" }
+    },
+    "/users/export": { "get": { "summary": "Export users CSV" } },
+    "/users/{id}": {
+      "get": { "summary": "Get user" },
+      "put": { "summary": "Update user" },
+      "delete": { "summary": "Deactivate user" }
+    },
+    "/users/{id}/reset-password": { "post": { "summary": "Reset user password" } },
+    "/audit-logs": { "get": { "summary": "List audit logs" } },
+    "/audit-logs/export": { "get": { "summary": "Export audit logs CSV" } },
+    "/analytics/overview": { "get": { "summary": "Analytics overview" } },
+    "/flags": { "get": { "summary": "List feature flags" } },
+    "/flags/{key}": { "put": { "summary": "Update feature flag" } },
+    "/orgs": {
+      "get": { "summary": "List organizations" },
+      "post": { "summary": "Create organization" }
+    },
+    "/orgs/{id}": {
+      "get": { "summary": "Get organization" },
+      "put": { "summary": "Update organization" },
+      "delete": { "summary": "Delete organization" }
+    },
+    "/orgs/{id}/members": { "post": { "summary": "Add org member" } },
+    "/orgs/{id}/members/{memberId}": { "delete": { "summary": "Remove org member" } },
+    "/orgs/{id}/members/export": { "get": { "summary": "Export org members CSV" } }
+  }
+}
