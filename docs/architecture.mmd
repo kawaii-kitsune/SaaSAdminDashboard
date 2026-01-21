@@ -1,0 +1,33 @@
+flowchart LR
+  subgraph Client
+    UI[React Admin UI]
+  end
+
+  subgraph API
+    API[Express API /v1]
+    Auth[JWT + Refresh]
+    Flags[Feature Flags]
+    Audit[Audit Service]
+    Realtime[Socket.IO]
+  end
+
+  subgraph Data
+    PG[(Postgres)]
+    Redis[(Redis)]
+  end
+
+  subgraph Worker
+    Jobs[BullMQ Worker]
+    Mail[Email Provider]
+  end
+
+  UI -->|REST| API
+  UI -->|Socket.IO| Realtime
+  API --> Auth
+  API --> Audit
+  API --> Flags
+  API --> PG
+  API --> Redis
+  Jobs --> Redis
+  Jobs --> Mail
+  API --> Jobs
