@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16
+    container_name: saas_admin_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: saas_admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - saas_admin_db:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    container_name: saas_admin_redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build: ./backend
+    container_name: saas_admin_api
+    depends_on:
+      - db
+      - redis
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/saas_admin
+      JWT_ACCESS_SECRET: replace_me_access
+      JWT_REFRESH_SECRET: replace_me_refresh
+      ACCESS_TOKEN_TTL: 15m
+      REFRESH_TOKEN_TTL: 7d
+      FRONTEND_ORIGIN: http://localhost:5173
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4000:4000"
+    command: sh -c "npx prisma migrate deploy && npm start"
+
+  worker:
+    build: ./backend
+    container_name: saas_admin_worker
+    depends_on:
+      - redis
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/saas_admin
+      JWT_ACCESS_SECRET: replace_me_access
+      JWT_REFRESH_SECRET: replace_me_refresh
+      ACCESS_TOKEN_TTL: 15m
+      REFRESH_TOKEN_TTL: 7d
+      FRONTEND_ORIGIN: http://localhost:5173
+      REDIS_URL: redis://redis:6379
+      SMTP_HOST: smtp.mailtrap.io
+      SMTP_PORT: 587
+      SMTP_USER: user
+      SMTP_PASS: pass
+      SMTP_FROM: SaaS Admin <no-reply@saas-admin.test>
+    command: sh -c "npm run worker"
+
+  web:
+    build: ./frontend
+    container_name: saas_admin_web
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  saas_admin_db:

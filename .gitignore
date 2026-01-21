@@ -1,0 +1,28 @@
+# Node
+node_modules/
+
+# Builds
+frontend/dist/
+backend/dist/
+
+# Env
+*.env
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+
+# Playwright
+/e2e/test-results/
+/e2e/playwright-report/
+
+# Prisma
+backend/prisma/dev.db
+
+# Docker
+*.pid
