@@ -1,0 +1,13 @@
+{
+  "name": "saas-admin-dashboard-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "capture": "node scripts/capture-assets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.46.1"
+  }
+}
