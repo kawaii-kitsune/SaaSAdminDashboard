@@ -14,32 +14,40 @@ fs.mkdirSync(gifsDir, { recursive: true });
 async function run() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  await page.addStyleTag({
+    content: `* { animation: none !important; transition: none !important; }`
+  });
 
   await page.goto(baseURL);
   await page.getByLabel("Email").fill("admin@company.com");
   await page.getByLabel("Password").fill("ChangeMe123!");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByText("Users & audit trail").waitFor();
+  await page.waitForTimeout(300);
 
   await page.screenshot({ path: path.join(screenshotsDir, "users.png"), fullPage: true });
 
   await page.getByRole("button", { name: "Organizations" }).click();
-  await page.getByText("Organizations").waitFor();
+  await page.getByRole("heading", { name: "Organizations", exact: true }).waitFor();
+  await page.waitForTimeout(300);
   await page.screenshot({
     path: path.join(screenshotsDir, "organizations.png"),
     fullPage: true
   });
 
   await page.getByRole("button", { name: "Insights" }).click();
-  await page.getByText("Insights").waitFor();
+  await page.getByRole("heading", { name: "Insights", exact: true }).waitFor();
+  await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(screenshotsDir, "insights.png"), fullPage: true });
 
   await page.getByRole("button", { name: "Audit Logs" }).click();
-  await page.getByText("Audit logs").waitFor();
+  await page.getByRole("heading", { name: "Audit logs", exact: true }).waitFor();
+  await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(screenshotsDir, "audit.png"), fullPage: true });
 
   await page.getByRole("button", { name: "Feature Flags" }).click();
-  await page.getByText("Feature flags").waitFor();
+  await page.getByRole("heading", { name: "Feature flags", exact: true }).waitFor();
+  await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(screenshotsDir, "flags.png"), fullPage: true });
 
   await browser.close();

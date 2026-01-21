@@ -19,11 +19,11 @@ A production-ready admin dashboard with JWT auth + refresh tokens, org-level RBA
 > Replace these links after deploying (see Deployment below).
 
 ## Screenshots / GIF
-- `docs/screenshots/users.png`
-- `docs/screenshots/organizations.png`
-- `docs/screenshots/insights.png`
-- `docs/screenshots/audit.png`
-- `docs/gifs/overview.gif`
+![Users](docs/screenshots/users.png)
+![Organizations](docs/screenshots/organizations.png)
+![Insights](docs/screenshots/insights.png)
+![Audit Logs](docs/screenshots/audit.png)
+![Overview GIF](docs/gifs/overview.gif)
 
 Generate assets from the running app:
 ```bash
